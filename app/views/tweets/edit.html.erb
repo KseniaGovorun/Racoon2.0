@@ -1,0 +1,7 @@
+<%= turbo_frame_tag @tweet do %>
+  <%= simple_form_for @tweet, url: tweet_path(@tweet) do |f| %>
+    <%= f.text_area :body, class: "w-full" %>
+    <%= f.button :submit, "Оновити", class: "submit" %>
+  <% end %>
+  <%= link_to 'Відмінити', tweets_path, class: "link" %>
+<% end %>

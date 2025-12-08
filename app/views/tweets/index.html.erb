@@ -1,0 +1,52 @@
+<div class="container mx-auto p-4">
+  <h1 class="title">ЄТВІТЕР</h1>
+
+  <%= render "tweets/partials/index/create" %>
+
+  <% @tweets.each do |tweet| %>
+    <% if !tweet.retweet? %>
+      <div class="box relative mb-4">
+        <% Tweet.retweets(tweet.id).each do |retweet| %>
+          <div class="box relative mt-2 mb-2 p-2 border-l-4 border-blue-500">
+            <span>Ретвітнуто <%= retweet.user.username %></span>
+            <%= button_to tweet_path(retweet), method: :delete, class: "delete-link text-timestamp top-3 right-2" do %>
+              <i class="fas fa-trash"></i>
+            <% end %>
+          </div>
+        <% end %>
+        <%= render "tweets/partials/shared/user_data", tweet: tweet %>
+
+        <%= turbo_frame_tag tweet do %>
+          <p class="my-5 text-xl"><%= linkify_hashtags(tweet.body) %></p>
+
+          <% if tweet.image.attached? %>
+            <div class="my-4">
+              <%= image_tag tweet.image, class: "rounded-lg max-h-96 w-auto" %>
+            </div>
+          <% end %>
+
+          <div class="text-timestamp flex justify-between items-center">
+            <div></div>
+            <div class="relative" data-controller="dropdown">
+              <button type="button" 
+                      class="text-gray-500 hover:text-gray-700 px-2 py-1" 
+                      data-action="click->dropdown#toggle">
+                •••
+              </button>
+              <div class="hidden absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 z-10 dropdown-menu"
+                   data-dropdown-target="menu">
+                <%= link_to "Відкрити", tweet_path(tweet), class: "block px-4 py-2 text-gray-700 hover:bg-purple-100", data: { turbo: false } %>
+            <% if tweet.author?(current_user) %>
+                  <%= link_to "Редагувати", edit_tweet_path(tweet), class: "block px-4 py-2 text-gray-700 hover:bg-green-100" %>
+                  <%= button_to "Видалити", tweet_path(tweet), method: :delete, class: "w-full text-left px-4 py-2 text-gray-700 hover:bg-red-100", data: { turbo: false } %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+
+          <%= render "tweets/partials/shared/reaction", tweet: tweet %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

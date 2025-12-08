@@ -1,0 +1,15 @@
+<div class="navbar">
+  <div class="icon">🦝</div>
+    <%- if user_signed_in? %>
+      <%= link_to "ГОЛОВНА", tweets_path, class: "home-link" %>
+    <%- else %>
+      <%= link_to "ГОЛОВНА", public_tweets_path, class: "home-link" %>
+    <% end %>
+
+    <%- if user_signed_in? %>
+      <%= link_to "Редагувати", edit_user_registration_path, class: "submit-edit" %>
+      <%= button_to "Вихід", destroy_user_session_path, method: :delete, class: "submit", data: { turbo: false } %>
+    <%- else %>
+      <%= link_to "Вхід", new_user_registration_path, class: "submit-user" %>
+    <% end %>
+</div>

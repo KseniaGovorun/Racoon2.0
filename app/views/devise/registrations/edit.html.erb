@@ -1,0 +1,54 @@
+<div class="box">
+  <h2 class="title">Редагувати профіль</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-6" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div>
+      <%= f.label :username, "Ім'я користувача", class: "label" %>
+      <%= f.text_field :username, autofocus: true, autocomplete: "username", class: "field" %>
+    </div>
+
+    <div>
+      <%= f.label :email, "Електронна пошта", class: "label" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field" %>
+    </div>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div class="label-hint">Очікується підтвердження для: <%= resource.unconfirmed_email %></div>
+    <% end %>
+
+    <div>
+      <%= f.label :password, "Новий пароль", class: "label" %>
+      <div class="label-hint2">(залиште порожнім, якщо не хочете змінювати)</div>
+      <%= f.password_field :password, autocomplete: "new-password", class: "field" %>
+      <% if @minimum_password_length %>
+        <div class="label-hint">Мінімум <%= @minimum_password_length %> символів</div>
+      <% end %>
+    </div>
+
+    <div>
+      <%= f.label :password_confirmation, "Підтвердження нового пароля", class: "label" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "field" %>
+    </div>
+
+    <div>
+      <%= f.label :current_password, "Поточний пароль", class: "label" %>
+      <div class="label-hint2">(потрібен для підтвердження змін)</div>
+      <%= f.password_field :current_password, autocomplete: "current-password", class: "field" %>
+    </div>
+
+    <div>
+      <%= f.submit "Оновити профіль", class: "submit" %>
+    </div>
+  <% end %>
+
+  <div class="mt-10 border-t pt-6">
+    <h3 class="text-lg font-medium text-gray-900 mb-4">Видалити акаунт</h3>
+
+    <div class="text-sm text-gray-600 mb-4">Не сподобалося?</div>
+    <%= button_to "Видалити мій акаунт", registration_path(resource_name), data: { confirm: "Ви впевнені?", turbo_confirm: "Ви впевнені?" }, method: :delete, class: "submit" %>
+  </div>
+
+  <%= link_to "Назад", :back, class: "mt-6 inline-block text-sm text-indigo-600 hover:text-indigo-500" %>
+</div>

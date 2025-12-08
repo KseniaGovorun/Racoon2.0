@@ -1,0 +1,30 @@
+<%= turbo_frame_tag "new_tweet" do %>
+  <div>
+    <%= simple_form_for @tweet, url: tweets_path, html: { multipart: true } do |f| %>
+      <div class="relative">
+        <%= f.text_area :body, class: "w-full pr-10" %>
+        <div class="flex justify-end gap-1 mt-1 mb-1">
+          <div data-controller="image-upload">
+            <button type="button" class="w-10 h-10 bg-gray-100 hover:bg-gray-200 rounded-full flex items-center justify-center" data-action="click->image-upload#toggle">
+              <i class="fas fa-image text-gray-600"></i>
+            </button>
+            <%= f.input :image,
+                as: :file,
+                label: false,
+                input_html: { 
+                  class: "hidden",
+                  accept: 'image/jpeg,image/png,image/gif',
+                  direct_upload: true,
+                  data: { image_upload_target: "input" }
+                } %>
+          </div>
+          <%= link_to new_ai_modal_path, class: "w-10 h-10 bg-gray-100 text-gray-600 rounded-full hover:bg-gray-200 transition-colors flex items-center justify-center", data: { turbo_frame: "modal" } do %>
+            <i class="fas fa-robot"></i>
+          <% end %>
+        </div>
+      </div>
+      <%= turbo_frame_tag "modal" %>
+      <%= f.button :submit, "Створити твіт", class: "submit", data: { turbo: false } %>
+    <% end %>
+  </div>
+<% end %>

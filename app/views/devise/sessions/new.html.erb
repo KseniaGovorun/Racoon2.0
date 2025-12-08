@@ -1,0 +1,30 @@
+<div class="box">
+  <h2 class="title">Увійти</h2>
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "space-y-4" }) do |f| %>
+    <div class="space">
+      <%= f.label :email, "Електронна пошта", class: "label" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "field" %>
+    </div>
+
+    <div>
+      <%= f.label :password, "Пароль", class: "label" %>
+      <%= f.password_field :password, autocomplete: "current-password", class: "field" %>
+    </div>
+
+    <% if devise_mapping.rememberable? %>
+      <div class="flex items-center">
+        <%= f.check_box :remember_me, class: "h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded" %>
+        <%= f.label :remember_me, "Запам'ятати мене", class: "label-hint" %>
+      </div>
+    <% end %>
+
+    <div>
+      <%= f.submit "Увійти", class: "submit" %>
+    </div>
+  <% end %>
+
+  <div class="link">
+    <%= render "devise/shared/links" %>
+  </div>
+</div>

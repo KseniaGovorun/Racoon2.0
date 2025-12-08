@@ -1,0 +1,6 @@
+uk:
+  helpers:
+    submit:
+      create: "Створити %{model}"
+    browse: "Обрати файл"
+    no_file_chosen: "Файл не обрано" 
